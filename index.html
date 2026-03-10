@@ -28,8 +28,9 @@ decoders (or even wsprd without the -d option) may perform differently.</p>
 <p><strong>Signal Floor</strong></p>
 <p>wsprd can decode signals as weak as -30db. Such signals are nearly invisible on the waterfall.
 SNR needs to be higher if there is drift (minimum SNR of -27db for 4Hz drift), or if part of the
-waveform is missing (minimum SNR of -26db when the waveform is only 60% complete). Time offset of 5
-seconds and 1.6Hz tone spacing do not affect SNR. Only FF1F (-32db) fails to decode below.</p>
+waveform is missing (minimum SNR of -26db when the waveform is only 60% complete). Time offset of
+5 seconds and 1.6Hz tone spacing do not affect the minimum SNR.
+Only FF1F (-32db) fails to decode below.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/signal_floor.png"><img src="data/signal_floor.png" style="max-width: 100%;"></a></p>
 <p>WAV File: <a href="data/signal_floor.wav">data/signal_floor.wav</a></p>
 <pre class="notranslate"><code class="notranslate">/usr/bin/wsprd -d data/signal_floor.wav
@@ -96,7 +97,7 @@ test -25  0.1   0.001543  4  DD1D DD00 13
 <p><strong>Maximum Time Offset</strong></p>
 <p>The maximum allowed offset from the start of the minute is +7s / −4.5s. The
 recommendation to start transmissions at 1 second past the minute reflects
-this assymetry (in fact, 1.25s is optimal).</p>
+this asymmetry (in fact, 1.25s is optimal).</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/time_offset.png"><img src="data/time_offset.png" style="max-width: 100%;"></a></p>
 <p>WAV File: <a href="data/time_offset.wav">data/time_offset.wav</a></p>
 <pre class="notranslate"><code class="notranslate">/usr/bin/wsprd -d data/time_offset.wav
