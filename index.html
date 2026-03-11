@@ -29,7 +29,7 @@ decoders (or even wsprd without the -d option) may perform differently.</p>
 <p>wsprd can decode signals as weak as -30db. Such signals are nearly invisible on the waterfall.
 SNR needs to be higher if there is drift (minimum SNR of -27db for 4Hz drift), or if part of the
 waveform is missing (minimum SNR of -26db when the waveform is only 60% complete). Time offset of
-5 seconds and 1.6Hz tone spacing do not affect the minimum SNR.
+5 seconds and 1.7Hz tone spacing do not affect the minimum SNR.
 Only FF1F (-32db) fails to decode below.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/signal_floor.png"><img src="data/signal_floor.png" style="max-width: 100%;"></a></p>
 <p>WAV File: <a href="data/signal_floor.wav">data/signal_floor.wav</a></p>
@@ -42,7 +42,7 @@ test -28 -0.0   0.001540  0  DD1D DD00 13
 test -29  0.1   0.001560  0  EE1E EE00 13
 </code></pre>
 <hr>
-<p><strong>Minimum Waveform Length</strong></p>
+<p><strong>Minimum Transmission Length</strong></p>
 <p>For stronger signals (-10db), only around 35-40% of the waveform is needed
 for a successful decode. Weaker signals (-20db) require a higher percentage.
 Two partial signals can share the same frequency lane as long as they are at
@@ -59,7 +59,7 @@ test -23  0.0   0.001540  0  EE1E EE00 13
 </code></pre>
 <hr>
 <p><strong>Tone Spacing Limits</strong></p>
-<p>FSK-4 tone spacings of 0.9-2.6Hz decode correctly, with minimal impact
+<p>4FSK tone spacings of 0.9-2.6Hz decode correctly, with minimal impact
 on reported SNR. Tone spacings of 0.7Hz and 2.8Hz (signals AA1A and EE1E below)
 cannot be decoded.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/tone_spacing.png"><img src="data/tone_spacing.png" style="max-width: 100%;"></a></p>
@@ -71,19 +71,19 @@ test -10 -0.0   0.001500  0  CC1C CC00 13
 test -12 -0.0   0.001521  0  DD1D DD00 13
 </code></pre>
 <hr>
-<p><strong>Symbol Spacing Limits</strong></p>
+<p><strong>Symbol Rate Limits</strong></p>
 <p>A small deviation in symbol rate -- about 1% -- is allowed before decoding fails.
-The nominal symbol rate is 1.4652 symbols / sec.</p>
-<p><a target="_blank" rel="noopener noreferrer" href="data/symbol_spacing.png"><img src="data/symbol_spacing.png" style="max-width: 100%;"></a></p>
-<p>WAV File: <a href="data/symbol_spacing.wav">data/symbol_spacing.wav</a></p>
-<pre class="notranslate"><code class="notranslate">/usr/bin/wsprd -d data/symbol_spacing.wav
+The nominal symbol rate is 1.4652 baud.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="data/symbol_rate.png"><img src="data/symbol_rate.png" style="max-width: 100%;"></a></p>
+<p>WAV File: <a href="data/symbol_rate.wav">data/symbol_rate.wav</a></p>
+<pre class="notranslate"><code class="notranslate">/usr/bin/wsprd -d data/symbol_rate.wav
 
 test -10 -0.6   0.001480  0  BB1B BB00 13
 test -10 -0.0   0.001500  0  CC1C CC00 13
 test -10  0.7   0.001520  0  DD1D DD00 13
 </code></pre>
 <hr>
-<p><strong>Max Drift</strong></p>
+<p><strong>Maximum Frequency Drift</strong></p>
 <p>Frequency drift of up to 4Hz / -4Hz is tolerated, even at SNR of -24db. Only CC1C does not decode below.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/max_drift.png"><img src="data/max_drift.png" style="max-width: 100%;"></a></p>
 <p>WAV File: <a href="data/max_drift.wav">data/max_drift.wav</a></p>
@@ -97,7 +97,7 @@ test -25  0.1   0.001543  4  DD1D DD00 13
 <p><strong>Maximum Time Offset</strong></p>
 <p>The maximum allowed offset from the start of the minute is +7s / −4.5s. The
 recommendation to start transmissions at 1 second past the minute reflects
-this asymmetry (in fact, 1.25s is optimal).</p>
+this asymmetry.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/time_offset.png"><img src="data/time_offset.png" style="max-width: 100%;"></a></p>
 <p>WAV File: <a href="data/time_offset.wav">data/time_offset.wav</a></p>
 <pre class="notranslate"><code class="notranslate">/usr/bin/wsprd -d data/time_offset.wav
@@ -126,7 +126,7 @@ test  -5 -0.0   0.001540  0  GM4ZQO MP72  3
 </code></pre>
 <hr>
 <p><strong>Interference #2</strong></p>
-<p>Unexpectedly, when 3 or even 4 signals of the same strength occupy the same frequency,
+<p>Surprisingly, when 3 or even 4 signals of the same strength occupy the same frequency,
 some of them still decode. When 3 signals are 0.5Hz apart or when 4 signals are 1Hz
 apart, all signals decode.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="data/interference2.png"><img src="data/interference2.png" style="max-width: 100%;"></a></p>
